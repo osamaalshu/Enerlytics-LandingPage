@@ -402,7 +402,6 @@ h2 { font-size: var(--t-title); }
   STAGES.forEach((s, i) => { const p1 = polar(i * 60 - 25, 178), p2 = polar(i * 60 + 25, 178);
     arcs.push(el("path", { d: `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A 178 178 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`, fill: "none", "stroke-linecap": "round", "stroke-width": 6, stroke: "#3a3a44" }, spin));
     const q = polar(i * 60, 222), t = el("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: "#777783" }, el("g", { transform: `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})` }, spin)); t.textContent = (i + 1) + " " + s[0]; names.push(t); });
-  el("path", { d: "M 250 44 l -7 -12 h 14 z", fill: "#f5f3ee" }, wheel);
   const wName = el("text", { x: 250, y: 246, "text-anchor": "middle", class: "name" }, wheel), wOut = el("text", { x: 250, y: 282, "text-anchor": "middle", fill: "#ffc233" }, wheel);
   const stBtns = STAGES.map((_, i) => $("st" + (i + 1)));
   let step = -1, rot = 0;

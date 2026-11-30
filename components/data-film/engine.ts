@@ -231,7 +231,6 @@ export function mount(root: HTMLElement): () => void {
   STAGES.forEach((s, i) => { const p1 = polar(i * 60 - 25, 178), p2 = polar(i * 60 + 25, 178);
     arcs.push(el("path", { d: `M ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A 178 178 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`, fill: "none", "stroke-linecap": "round", "stroke-width": 6, stroke: palette.wheelTrack }, spin));
     const q = polar(i * 60, 222), t = el("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: palette.wheelInactive }, el("g", { transform: `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})` }, spin)); t.textContent = (i + 1) + " " + s[0]; names.push(t); });
-  const wPointer = el("path", { d: "M 250 44 l -7 -12 h 14 z", fill: palette.primary }, wheel);
   const wName = el("text", { x: 250, y: 246, "text-anchor": "middle", class: "name" }, wheel), wOut = el("text", { x: 250, y: 282, "text-anchor": "middle", fill: palette.wheelOutput }, wheel);
   const stBtns = STAGES.map((_, i) => $("st" + (i + 1)));
   let step = -1, rot = 0;
@@ -315,8 +314,7 @@ export function mount(root: HTMLElement): () => void {
     wheel.querySelector("circle").setAttribute("stroke", palette.wheelCircle);
     wheel.querySelectorAll("path").forEach((path, i) => { if (i < arcs.length) path.setAttribute("stroke", i <= step ? `rgb(${ramp(i / 5)})` : palette.wheelTrack); });
     wheel.querySelectorAll("g text").forEach((text, i) => text.setAttribute("fill", i === step ? palette.primary : i < step ? `rgb(${ramp(i / 5)})` : palette.wheelInactive));
-    // recolour by reference: a ":last-of-type" query would hit the sixth arc, not the pointer
-    wPointer.setAttribute("fill", palette.primary); wOut.setAttribute("fill", palette.wheelOutput);
+    wOut.setAttribute("fill", palette.wheelOutput);
     map.querySelectorAll("line").forEach(line => line.setAttribute("stroke", palette.mapGrid));
     outline.setAttribute("fill", palette.mapFill); outline.setAttribute("stroke", palette.mapOutline);
     map.querySelectorAll(".site").forEach((group, i) => { const col = SITES[i][6] ? palette.mapWarning : palette.mapNormal; group.querySelector(".ring").setAttribute("stroke", col); group.querySelectorAll("circle")[2].setAttribute("fill", col); group.querySelectorAll("circle")[2].setAttribute("stroke", palette.mapRing); });
